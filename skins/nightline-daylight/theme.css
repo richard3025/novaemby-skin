@@ -15,8 +15,19 @@
   letter-spacing: -0.02em;
 }
 
+/* 进度条：浅白风格（宿主默认），不再用蓝/玫红强调色 */
 .n-card-item__progress > span {
-  background-color: #3b82f6;
+  background-color: #ffffff;
+}
+
+/* 焦点区「查看详情」按钮：象牙白底 + 深色字 */
+.home-spotlight__open {
+  --skin-hero-button-background-color: #faf7f0;
+  --skin-hero-button-color: #1c1917;
+  --skin-hero-button-hover-background-color: #ffffff;
+  --skin-hero-button-hover-color: #1c1917;
+  --skin-hero-button-active-background-color: #efe9dd;
+  --skin-hero-button-active-color: #1c1917;
 }
 
 /* 隐藏首页「下一集」栏目。

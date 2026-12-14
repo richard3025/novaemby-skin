@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/<你的GitHub用户名>/novaemby-skin/main/ind
 
 | 皮肤 | ID | 版本 | 协议 | 最低版本 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| Nightline · 白昼放映 | `nightline-daylight` | 2.0.0 | 3 | 0.17.89 | Nightline 的白昼版本：近白配色、蓝色强调色、顶部导航收进「…」抽屉、首页不显示「下一集」，明暗可切换。 |
+| Nightline · 白昼放映 | `nightline-daylight` | 2.0.1 | 3 | 0.17.89 | Nightline 的白昼版本：近白配色、蓝色强调色、顶部导航收进「…」抽屉、首页不显示「下一集」，明暗可切换。 |
 
 ### Nightline · 白昼放映
 

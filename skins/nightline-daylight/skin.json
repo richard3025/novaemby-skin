@@ -1,7 +1,7 @@
 {
   "id": "nightline-daylight",
   "name": "Nightline · 白昼放映",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "protocol": 3,
   "description": "Nightline 的白昼版本：顶部导航（完整菜单收进「…」抽屉）、近白配色、蓝色强调色、宽幅焦点与分库海报墙；首页不显示「下一集」，明暗可切换。",
   "author": "richardcao",
@@ -47,8 +47,18 @@
     "radius": 15
   },
   "design": {
-    "homeOrder": ["nextUp", "resume", "libraries", "latest", "stats"],
-    "navigation": ["home", "libraries", "favorites"],
+    "homeOrder": [
+      "nextUp",
+      "resume",
+      "libraries",
+      "latest",
+      "stats"
+    ],
+    "navigation": [
+      "home",
+      "libraries",
+      "favorites"
+    ],
     "search": true,
     "carousel": 5,
     "focusSource": "mixed",
@@ -58,6 +68,8 @@
     "motion": "fade",
     "resumeMeta": true,
     "libraryTitle": true,
-    "assets": { "preview": "preview.webp" }
+    "assets": {
+      "preview": "preview.webp"
+    }
   }
 }
