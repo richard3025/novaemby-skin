@@ -1,0 +1,27 @@
+/* Nightline · 白昼放映（协议 3：独立样式，由服务端限定在 :root[data-web-skin="nightline-daylight"] 作用域） */
+
+.home-spotlight__shade {
+  background-image: linear-gradient(90deg, #0b162259, transparent);
+}
+
+.home-spotlight__title {
+  color: #fffdf8;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.n-shelf__title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.n-card-item__progress > span {
+  background-color: #3b82f6;
+}
+
+/* 隐藏首页「下一集」栏目。
+   homeOrder 把 nextUp 放在第一栏，宿主渲染后它就是焦点区后紧邻的 .n-shelf，
+   用相邻兄弟选择器精确命中，不影响其余栏目。 */
+.page.home > .home-spotlight + .n-shelf {
+  display: none;
+}

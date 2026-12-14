@@ -1,0 +1,63 @@
+{
+  "id": "nightline-daylight",
+  "name": "Nightline · 白昼放映",
+  "version": "2.0.0",
+  "protocol": 3,
+  "description": "Nightline 的白昼版本：顶部导航（完整菜单收进「…」抽屉）、近白配色、蓝色强调色、宽幅焦点与分库海报墙；首页不显示「下一集」，明暗可切换。",
+  "author": "richardcao",
+  "minServerVersion": "0.17.89",
+  "colorScheme": "light",
+  "allowThemeSwitch": true,
+  "light": {
+    "background": "#FBFBFC",
+    "elevated": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "mutedSurface": "#F1F3F6",
+    "raisedSurface": "#E4E8EE",
+    "text": "#15181D",
+    "secondary": "#3C434E",
+    "muted": "#5B6472",
+    "line": "#E1E5EB",
+    "accent": "#2563EB",
+    "onAccent": "#FFFFFF",
+    "glow": "#C7D9F8"
+  },
+  "dark": {
+    "background": "#101923",
+    "elevated": "#172332",
+    "surface": "#1C2938",
+    "mutedSurface": "#202F41",
+    "raisedSurface": "#2A3D52",
+    "text": "#F7F3EC",
+    "secondary": "#D5DDE7",
+    "muted": "#B8C5D4",
+    "line": "#344454",
+    "accent": "#7FB2FF",
+    "onAccent": "#0A1B33",
+    "glow": "#22364E"
+  },
+  "layout": {
+    "navigation": "topbar",
+    "home": "spotlight",
+    "libraries": "shelves",
+    "detail": "cinema",
+    "typography": "system",
+    "width": 1560,
+    "rhythm": 4,
+    "radius": 15
+  },
+  "design": {
+    "homeOrder": ["nextUp", "resume", "libraries", "latest", "stats"],
+    "navigation": ["home", "libraries", "favorites"],
+    "search": true,
+    "carousel": 5,
+    "focusSource": "mixed",
+    "heroAlign": "left",
+    "heroPosition": "center",
+    "heroHeight": 480,
+    "motion": "fade",
+    "resumeMeta": true,
+    "libraryTitle": true,
+    "assets": { "preview": "preview.webp" }
+  }
+}

@@ -1,0 +1,84 @@
+name: publish-skin
+
+# 推送到 main 后：检查 skins/ 下的皮肤；version 还没发布过的皮肤会打包并建 Release
+# （标签 skin-<皮肤ID>-v<版本>），随后把条目写入 index.json 并提交回 main。
+# 第三方仓库不需要签名：NovaEmby 只认官方公钥，未签名来源在安装时会要求管理员确认。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: 检查皮肤
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for dir in skins/*/; do
+            go run ./tools/mkrepo check -skin "${dir%/}"
+          done
+
+      - name: 发布新皮肤
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          changed=0
+          for dir in skins/*/; do
+            dir="${dir%/}"
+            read -r id version < <(go run ./tools/mkrepo info -skin "$dir")
+            if go run ./tools/mkrepo has -skin -index index.json -id "$id" -version "$version"; then
+              echo "$id $version 已发布，跳过"
+              continue
+            fi
+            read -r zip _sha _size < <(go run ./tools/mkrepo build -skin "$dir" -out dist)
+            tag="skin-$id-v$version"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "$zip" --clobber
+            else
+              gh release create "$tag" "$zip" --title "$id $version" --notes "Skin $id $version"
+            fi
+            url="https://github.com/${{ github.repository }}/releases/download/$tag/$(basename "$zip")"
+            go run ./tools/mkrepo add -skin -index index.json -zip "$zip" -url "$url"
+            changed=1
+          done
+          echo "CHANGED=$changed" >> "$GITHUB_ENV"
+
+      - name: 提交 index.json
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          if [ ! -f index.json ]; then
+            echo "还没有发布过皮肤"
+            exit 0
+          fi
+          git add -A
+          if git diff --cached --quiet; then
+            echo "没有需要提交的变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "发布皮肤 [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
