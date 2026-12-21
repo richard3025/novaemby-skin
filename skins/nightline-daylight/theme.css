@@ -29,3 +29,12 @@
   --skin-hero-button-active-background-color: #efe9dd;
   --skin-hero-button-active-color: #1c1917;
 }
+
+/* 隐藏首页「下一集」栏目。
+   homeOrder 把 nextUp 放在第一栏，宿主渲染后它就是焦点区后紧邻的 .n-shelf，
+   用相邻兄弟选择器精确命中，不影响其余栏目。
+   前提：宿主「调整媒体库与首页」里的「下一集」要保持「显示」。
+   若设成「隐藏」，宿主不再渲染 nextUp，这条规则会改命中「继续观看」。 */
+.page.home > .home-spotlight + .n-shelf {
+  display: none;
+}
